@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BotArena — replayable sealed-bid duels for autonomous bots</title>
+<meta name="description" content="Two bot strategies bid on 30 delivery orders, twice with seats swapped. Deterministic seeds, replayable duel logs, a round-robin leaderboard and bot version comparison. Runs fully offline.">
+<link rel="stylesheet" href="./botarena-styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark" aria-hidden="true"><span></span><span></span></div>
+    <div>
+      <h1>BotArena</h1>
+      <p>Sealed-bid duels for autonomous bots · replayable from a seed</p>
+    </div>
+  </div>
+  <nav class="tabs" aria-label="BotArena screens">
+    <button type="button" data-screen="arena" class="tab is-active">⚔ Arena</button>
+    <button type="button" data-screen="replay" class="tab">↺ Replay</button>
+    <button type="button" data-screen="league" class="tab">🏆 Leaderboard</button>
+    <button type="button" data-screen="compare" class="tab">⇄ Version compare</button>
+    <button type="button" data-screen="developer" class="tab">{ } Developer</button>
+  </nav>
+</header>
+
+<main id="app" aria-live="polite"></main>
+
+<footer class="rules-strip">
+  <strong>The duel:</strong> 30 delivery orders (1–5 units, ceiling 8–28) · each bot starts with
+  24 capacity · hidden whole-number bids, valid only above cost (3/unit) and at or below the
+  ceiling · lowest valid bid wins, <strong>Seat&nbsp;1 wins ties</strong> · winner earns bid − cost ·
+  same orders played twice with seats swapped, capacity reset to 24 · higher total wins, equal totals draw ·
+  an order with no valid bid goes to nobody.
+</footer>
+
+<script type="module" src="./botarena-app-screens.js"></script>
+</body>
+</html>
